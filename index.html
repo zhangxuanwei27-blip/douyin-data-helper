@@ -415,7 +415,7 @@
         <section class="card verdict-card rise" style="animation-delay:.02s">
           <div id="verdict"></div>
           <div class="copy-row" id="copyRow">
-            <div class="tpl" id="dmTpl">你好，看到你扣 1 了，这是试用链接，点开就能用，不用下载。用完告诉我哪里不好用，我继续改。</div>
+            <div class="tpl" id="dmTpl">你好，看到你在评论区说想试用/想了解，感谢支持！有想问的直接私信我就行，也欢迎告诉我你最想看哪方面的内容，我下一条专门讲。</div>
             <button class="btn-copy" id="btnCopy" type="button">复制私信话术</button>
           </div>
         </section>
@@ -455,12 +455,12 @@
           <details class="rules">
             <summary>判断标准（点开看）</summary>
             <ul>
-              <li><b>有人扣 1</b> → 当天私信发试用。先发 1 个人测试链接能不能打开，别留微信号，抖音查站外导流。</li>
-              <li><b>播放 ≥ 5000 却零扣 1</b> → 流量在、选题没打中。换角度或换标题再测，测满 3 条还是零咨询就暂停这条线。</li>
+              <li><b>有人评论想试用/想了解</b> → 当天就私信回复，别让热度凉了。评论区也回一句「私信你了」，让其他观众看得到你在认真回复。</li>
+              <li><b>播放 ≥ 5000 却没人想了解</b> → 流量在、选题没打中。换角度或换标题再测，测满 3 条还是零意向就暂停这个选题方向。</li>
               <li><b>播放 &lt; 1000</b> → 多半是账号定位切换期，算法在重新识别。连发 3 条同类内容打标签，再看数据。</li>
               <li><b>点赞率 ≥ 5%</b> 内容被认可；<b>3%–5%</b> 正常；<b>&lt; 1.5%</b> 开头或选题要换。</li>
               <li><b>评论率 ≥ 1%</b> 互动很热，评论区的问题就是下一条选题。</li>
-              <li>发布时间选晚上 <b>7–9 点</b>，家长刷手机的高峰。</li>
+              <li>发布时间选晚上 <b>7–9 点</b>，观众活跃的高峰时段。</li>
             </ul>
           </details>
         </section>
@@ -490,7 +490,7 @@
           <form id="recForm" novalidate>
             <div class="field">
               <label for="fTitle">视频标题</label>
-              <input id="fTitle" type="text" placeholder="如：错题本别抄了，拍照就能整理" maxlength="60" autocomplete="off" />
+              <input id="fTitle" type="text" placeholder="如：3 个剪辑技巧，成片质感翻倍" maxlength="60" autocomplete="off" />
             </div>
             <div class="field">
               <label for="fDate">发布日期</label>
@@ -517,7 +517,7 @@
               </div>
             </div>
             <div class="field">
-              <label for="fKou">评论区扣 1 人数 <span class="opt">想试用的人数</span></label>
+              <label for="fKou">想试用/想了解人数 <span class="opt">评论区意向</span></label>
               <input id="fKou" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
             </div>
             <div class="preview num" id="preview">填上播放量，这里实时算互动率</div>
@@ -585,7 +585,7 @@
           { k: "interactRate", label: "互动率", fmt: fmtPct, color: "#4d7cff" },
           { k: "likeRate", label: "点赞率", fmt: fmtPct, color: "#3ddc97" },
           { k: "followers", label: "涨粉", fmt: fmtNum, color: "#f5b041" },
-          { k: "kou", label: "扣1人数", fmt: fmtNum, color: "#fe2c55" }
+          { k: "kou", label: "意向人数", fmt: fmtNum, color: "#fe2c55" }
         ];
         var THUMB_GRADS = [
           "linear-gradient(150deg,#0e4d4a,#25b8b0 70%,#25f4ee)",
@@ -695,12 +695,12 @@
         function advice(r) {
           var lr = rate(r, "likes"), cr = rate(r, "comments");
           if (r.kou > 0) return {
-            level: "hot", badge: "有人扣1", tag: "有人扣 1 · 立刻私信",
-            text: r.kou + " 个人想试用，这是最值钱的信号。今天就私信发试用链接，先发 1 个人测试能不能打开，评论区回一句「私信你了」，不要留微信号。"
+            level: "hot", badge: "有人想了解", tag: "有人想了解 · 立刻回复",
+            text: r.kou + " 个人评论想试用/想了解，这是最值钱的信号。今天就私信逐个回复，评论区回一句「私信你了」，把大家问得最多的问题记下来，就是下一条选题。"
           };
           if (r.plays >= 5000) return {
-            level: "warn", badge: "换角度", tag: "播放高 · 零咨询，换角度",
-            text: "流量是有的，但没打中需求。下一条换角度或换标题（比如从「功能演示」换成「老师让抄错题本，我换了个方法」），结尾把「扣 1」说得再明确一点。测满 3 条还是零咨询，这条线就暂停。"
+            level: "warn", badge: "换角度", tag: "播放高 · 零意向，换角度",
+            text: "流量是有的，但没打中需求。下一条换角度或换标题（比如从「干货罗列」换成「我踩过的坑，帮你避开」），结尾把「想了解的评论区告诉我」说得再明确一点。测满 3 条还是零意向，这个选题方向就暂停。"
           };
           if (r.plays < 1000) return {
             level: "warn", badge: "打标签", tag: "播放偏低 · 连发打标签",
@@ -708,7 +708,7 @@
           };
           if (lr >= 0.05) return {
             level: "good", badge: "被认可", tag: "内容被认可 · 乘胜追击",
-            text: "点赞率 " + fmtPct(lr) + " 很好，说明选题对了。下一条沿用同选题换一个场景，结尾加强「扣 1 我发你」，把点赞转成咨询。"
+            text: "点赞率 " + fmtPct(lr) + " 很好，说明选题对了。下一条沿用同选题换一个场景，结尾加强「想试用/想了解的评论区告诉我」，把点赞转成意向。"
           };
           if (cr >= 0.01) return {
             level: "good", badge: "评论热", tag: "评论很热 · 问题就是选题",
@@ -732,36 +732,36 @@
             els.verdict.innerHTML =
               '<span class="v-tag calm">还没数据</span>' +
               "<h3>先发第一条视频</h3>" +
-              "<p>24 小时后把播放、点赞、评论、扣 1 人数记进来，这里直接告诉你下一步干嘛。</p>" +
-              '<ul class="v-actions"><li>晚上 7–9 点发布，家长刷手机的高峰</li>' +
-              "<li>结尾说清「想试的评论区扣 1，我发你」</li>" +
-              "<li>有人问就回「私信你了」，不留微信号</li></ul>";
+              "<p>24 小时后把播放、点赞、评论、想试用/想了解人数记进来，这里直接告诉你下一步干嘛。</p>" +
+              '<ul class="v-actions"><li>晚上 7–9 点发布，观众活跃的高峰时段</li>' +
+              "<li>结尾说清「想试用/想了解的，评论区告诉我」</li>" +
+              "<li>有人问就及时回复，评论区回一句「私信你了」</li></ul>";
             return;
           }
           var latest = sortedDesc()[0];
           var avgPlays = sum("plays") / records.length;
           var html = "";
           if (totalKou > 0) {
-            html = '<span class="v-tag">有人扣 1 · 先私信</span>' +
-              "<h3>" + totalKou + " 个人扣了 1，别让它凉了</h3>" +
+            html = '<span class="v-tag">有人想了解 · 先回复</span>' +
+              "<h3>" + totalKou + " 个人想试用/想了解，别让热度凉了</h3>" +
               "<p>这是真实需求信号，比播放量值钱得多。</p>" +
-              '<ul class="v-actions"><li>今天私信发试用链接，先发 1 人测试能不能打开</li>' +
+              '<ul class="v-actions"><li>今天就私信逐个回复，先回最早留言的几位</li>' +
               "<li>用下面这句现成话术，复制就能发</li>" +
-              "<li>攒到 20 个试用家长，就该出付费版了</li></ul>";
+              "<li>把大家问得最多的问题，拍成下一条视频</li></ul>";
           } else if (records.length >= 3 && avgPlays < 1000) {
             html = '<span class="v-tag warn">连发 ' + records.length + " 条播放都低</span>" +
               "<h3>平均播放只有 " + fmtNum(avgPlays) + "</h3>" +
               "<p>标签还没打上，或者这个账号暂时推不动这类内容。</p>" +
               '<ul class="v-actions"><li>再连发同类内容到满 5 条，固定晚上 7–9 点</li>' +
               "<li>检查封面大字和前 3 秒痛点</li>" +
-              "<li>还起不来就恢复原内容类型，工具转闲鱼卖</li></ul>";
+              "<li>还起不来就换个选题方向测试，别在一条赛道上硬耗</li></ul>";
           } else if (latest.plays >= 5000) {
-            html = '<span class="v-tag warn">播放高 · 零咨询</span>' +
-              "<h3>最新一条播放 " + fmtNum(latest.plays) + "，却没人扣 1</h3>" +
+            html = '<span class="v-tag warn">播放高 · 零意向</span>' +
+              "<h3>最新一条播放 " + fmtNum(latest.plays) + "，却没人想了解</h3>" +
               "<p>流量在、选题没打中。</p>" +
               '<ul class="v-actions"><li>下一条换角度或换标题再测</li>' +
-              "<li>结尾把「扣 1」说得更明确</li>" +
-              "<li>测满 3 条零咨询，暂停这条线，精力回闲鱼</li></ul>";
+              "<li>结尾把「想了解的评论区告诉我」说得更明确</li>" +
+              "<li>测满 3 条零意向，暂停这个选题方向，换赛道测试</li></ul>";
           } else if (latest.plays < 1000) {
             html = '<span class="v-tag warn">播放偏低 · 先打标签</span>' +
               "<h3>最新一条播放 " + fmtNum(latest.plays) + "，先别下结论</h3>" +
@@ -839,7 +839,7 @@
           els.dashGrid.innerHTML =
             cell("cyan", ICONS.interact, "cellInteract", "平均互动率", "点赞+评论 ÷ 播放") +
             cell("green", ICONS.fans, "cellFans", "累计涨粉", records.length ? "平均每条 +" + fmtNum(totalFans / records.length) : "还没记录") +
-            cell("red", ICONS.kou, "cellKou", "扣1总人数", totalKou > 0 ? "想试用的人，今天就私信" : "还没人扣 1") +
+            cell("red", ICONS.kou, "cellKou", "意向总人数", totalKou > 0 ? "想试用/想了解的人，今天就回复" : "还没人留言想了解") +
             cell("amber", ICONS.like, "cellLike", "平均点赞率", avgLike >= 0.05 ? "内容被认可" : avgLike >= 0.03 ? "处于正常区间" : "目标冲到 5%");
           function cell(color, icon, id, label, note) {
             return '<div class="card dash-cell rise"><div class="ic ' + color + '">' + icon + "</div>" +
@@ -884,14 +884,14 @@
               metricCell(fmtNum(r.likes), "点赞") +
               metricCell(fmtNum(r.comments), "评论") +
               metricCell("+" + fmtNum(r.followers), "涨粉") +
-              '<div class="m kou"><div class="v">' + r.kou + '</div><div class="k">扣1人数</div></div>' +
+              '<div class="m kou"><div class="v">' + r.kou + '</div><div class="k">意向人数</div></div>' +
             "</div>" +
             '<div class="rates num">' +
               '<span class="chip">互动率 <b>' + fmtPct(interactRate(r)) + "</b></span>" +
               '<span class="chip">点赞率 <b>' + fmtPct(rate(r, "likes")) + "</b></span>" +
               '<span class="chip">评论率 <b>' + fmtPct(rate(r, "comments")) + "</b></span>" +
               '<span class="chip">涨粉率 <b>' + fmtPct(rate(r, "followers")) + "</b></span>" +
-              (r.kou > 0 ? '<span class="chip">扣1转化 <b>' + fmtPct(rate(r, "kou")) + "</b></span>" : "") +
+              (r.kou > 0 ? '<span class="chip">意向转化 <b>' + fmtPct(rate(r, "kou")) + "</b></span>" : "") +
             "</div>" +
             '<div class="advice ' + a.level + '"><span class="a-tag">' + esc(a.tag) + "</span>" + esc(a.text) + "</div>" +
             (withOps
@@ -1067,7 +1067,7 @@
             '<span class="p-chip">点赞率 <b>' + fmtPct(likes / plays) + "</b></span>" +
             '<span class="p-chip">评论率 <b>' + fmtPct(comments / plays) + "</b></span>" +
             '<span class="p-chip">涨粉率 <b>' + fmtPct(fans / plays) + "</b></span>" +
-            (kou > 0 ? '<span class="p-chip">扣1转化 <b>' + fmtPct(kou / plays) + "</b></span>" : "");
+            (kou > 0 ? '<span class="p-chip">意向转化 <b>' + fmtPct(kou / plays) + "</b></span>" : "");
         }
         [els.fPlays, els.fLikes, els.fComments, els.fFollowers, els.fKou].forEach(function (el) {
           el.addEventListener("input", renderPreview);
@@ -1083,7 +1083,7 @@
           if (plays === null || plays < 0) return showErr("播放量填一下，至少填 0。", els.fPlays);
           var fields = [
             [els.fLikes, "likes", "点赞"], [els.fComments, "comments", "评论数"],
-            [els.fFollowers, "followers", "涨粉"], [els.fKou, "kou", "扣 1 人数"]
+            [els.fFollowers, "followers", "涨粉"], [els.fKou, "kou", "意向人数"]
           ];
           var rec = { title: title, date: date, plays: plays };
           for (var i = 0; i < fields.length; i++) {
@@ -1137,13 +1137,13 @@
         /* ---------- sample data ---------- */
         function sampleRecords() {
           var rows = [
-            ["错题本别抄了，拍照就能整理", 842, 31, 6, 4, 0],
-            ["老师让抄错题，我换了个方法", 1265, 58, 11, 9, 0],
-            ["背单词别死记硬背了", 2310, 124, 23, 21, 1],
-            ["孩子阅读打卡，我做了个小工具", 3980, 236, 41, 38, 3],
-            ["错题自动出同类题，亲测有效", 6720, 455, 78, 72, 6],
-            ["家长问爆了的错题整理法", 9840, 742, 126, 118, 11],
-            ["评论区扣1，我发你试用", 15230, 1286, 214, 196, 23]
+            ["新手拍视频，先避开这 3 个坑", 842, 31, 6, 4, 0],
+            ["手机拍出电影感，只调这一个参数", 1265, 58, 11, 9, 0],
+            ["3 个剪辑技巧，成片质感翻倍", 2310, 124, 23, 21, 1],
+            ["我用一周测了这个拍摄方法", 3980, 236, 41, 38, 3],
+            ["评论区问爆了的打光教程", 6720, 455, 78, 72, 6],
+            ["一条视频涨粉 200，我做对了什么", 9840, 742, 126, 118, 11],
+            ["想看完整教程的，评论区告诉我", 15230, 1286, 214, 196, 23]
           ];
           var now = Date.now();
           return rows.map(function (row, i) {
